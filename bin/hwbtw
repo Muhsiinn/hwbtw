@@ -1,0 +1,7 @@
+#!/bin/sh
+HWBTW_SCRIPT=$(readlink -f -- "$0")
+HWBTW_BIN_DIR=$(CDPATH= cd -- "$(dirname -- "$HWBTW_SCRIPT")" && pwd)
+HWBTW_ROOT=$(dirname -- "$HWBTW_BIN_DIR")
+PYTHONPATH="$HWBTW_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec python3 -m hwbtw "$@"
